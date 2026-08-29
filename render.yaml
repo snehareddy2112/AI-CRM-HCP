@@ -1,0 +1,24 @@
+services:
+  # FastAPI Backend Web Service
+  - type: web
+    name: ai-crm-hcp-backend
+    env: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: ai-crm-hcp-db
+          property: connectionString
+      - key: GROQ_API_KEY
+        sync: false
+      - key: MODEL_NAME
+        value: openai/gpt-oss-120b
+
+databases:
+  # Managed PostgreSQL Database
+  - name: ai-crm-hcp-db
+    databaseName: ai_crm_hcp
+    user: postgres
+    plan: free
