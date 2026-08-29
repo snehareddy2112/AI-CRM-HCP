@@ -20,5 +20,4 @@ databases:
   # Managed PostgreSQL Database
   - name: ai-crm-hcp-db
     databaseName: ai_crm_hcp
-    user: postgres
     plan: free
